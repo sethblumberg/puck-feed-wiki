@@ -1,0 +1,3 @@
+{ "name": "puck-feed-wiki", "private": true, "type": "module",
+  "scripts": { "fetch": "node scripts/fetch.mjs data/events.json && node scripts/enrich.mjs data/events.json data/enriched.json" },
+  "dependencies": { "nostr-tools": "^2.7.0", "ws": "^8.18.0" } }

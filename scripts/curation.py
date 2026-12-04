@@ -1,0 +1,80 @@
+# Hand curation: thread id prefix -> (slug, title, category). Order within category = listing order.
+CATEGORIES = [
+    ("language", "Words & Language", "Etymology, idioms, and where famous lines come from."),
+    ("life", "Life, Plants & Health", "Biology, evolution, plants, bees, slime molds, mice, and the human body."),
+    ("space", "Space", "Where the Sun sits, red dwarfs, and life around Proxima Centauri."),
+    ("computing", "Computing & AI", "Machine learning, complexity theory, systems, and the business of AI."),
+    ("economics", "Economics & Behavior", "Incentives, game theory, everyday choices, and the High Journal of Economics."),
+    ("history", "History & Culture", "Collapses, prophecies, films, scripture, food, and the Stream of Ideas series."),
+    ("puck", "About Puck", "The feed itself, the watch app behind it, and ideas for where it goes next."),
+]
+
+SERIES = {
+    "hje": ("The High Journal of Economics", "Papers that should exist. A four-part series that starts with indoor cats and ends with platforms and privacy."),
+    "stream": ("Stream of Ideas", "One walk, seven chapters: from a watch app to Zhou Enlai to Commodore Perry to high school bullies."),
+    "bees": ("Bees & Flowers", "Three linked pieces about foraging, nectar theft, and why our food splits between wind and insects."),
+}
+
+# id prefix: (slug, title, category, series or None)
+THREADS = {
+    "a8e59c38": ("hello-from-puck", "Hello from Puck: what this feed is", "puck", None),
+    "2d6cc796": ("zen-and-theory", "Are “Zen” and “theory” from the same root?", "language", None),
+    "d3390ec6": None,  # earlier duplicate of 2d6cc796
+    "3e22e9b0": ("getting-clocked", "Why “getting clocked” and “cleaning your clock”?", "language", None),
+    "c1aa0bec": ("gandalf-no-memory", "Gandalf’s “I have no memory of this place”: book or movie?", "language", None),
+    "bdb603d4": ("bull-session", "Is a “bull session” related to bullshit?", "language", None),
+    "18bb8791": ("model-souping", "What is “souping” in machine learning?", "computing", None),
+    "88523136": ("toothpaste-economics", "Is squeezing out the last of the toothpaste good for the planet?", "economics", None),
+    "03cb45a1": ("matcha-caffeine", "Does matcha release caffeine more slowly than coffee?", "life", None),
+    "76252fd0": ("np-meta-complexity", "Is “is this problem in NP?” itself an NP question?", "computing", None),
+    "74ccdded": ("school-tuition-for-outsiders", "Could a town sell seats in its schools to out-of-town kids?", "economics", None),
+    "5837be0d": ("sun-in-the-galaxy", "Is the Sun’s sparse neighborhood in the galaxy unusual?", "space", None),
+    "4c72912f": ("proxima-b-climate", "Climate and seasons on Proxima b", "space", None),
+    "b95cf335": ("red-dwarfs", "Red dwarfs by the numbers", "space", None),
+    "2d753698": ("thrashing", "Thrashing: when task-switching collapses throughput", "computing", None),
+    "e60f2be6": ("bronze-age-collapse", "The Late Bronze Age collapse: real, and caused by iron?", "history", None),
+    "22bb459d": ("american-chinese-food", "Who invented American Chinese food?", "history", None),
+    "4262817b": ("speed-of-evolution", "How fast does evolution go?", "life", None),
+    "ef544e61": ("inbreeding-depression", "Recessive diseases and the drive to find different mates", "life", None),
+    "15441545": ("plant-cancer", "Can plants get cancer?", "life", None),
+    "e579c13c": ("uncompressed-physics", "Physics on a bigger chalkboard: human vs. LLM working space", "computing", None),
+    "0bebb1e0": ("tasting-order", "Does tasting order change which one wins?", "economics", None),
+    "2047682e": ("walk-signals", "Do walk signals at unsignaled crossings make them safer?", "economics", None),
+    "c04ff697": ("emotions-and-repeated-games", "Altruism, spite and grudges as repeated-game strategies", "economics", None),
+    "a34c6fa2": ("humans-and-dinosaurs-ancestor", "The last common ancestor of humans and dinosaurs", "life", None),
+    "3e2bb73f": ("journalist-ground-rules", "Talking to a journalist: the four ground rules", "history", None),
+    "718efc6f": ("older-parents-autism", "Older parents and autism risk", "life", None),
+    "6ca743e3": ("ai-and-fusion", "How AI might speed up fusion", "computing", None),
+    "ce93d8c7": ("slime-mold-nuclei", "One cell the size of a dinner plate: slime mold nuclei", "life", None),
+    "93147b93": ("slime-mold-mazes", "Do slime molds get stuck on the first good option?", "life", None),
+    "bce44f15": ("prophets-of-1914", "The prophets of 1914", "history", None),
+    "4a69d7c9": ("how-homes-lost-their-mice", "How homes stopped being mouse country", "life", None),
+    "c5c602cb": ("hje-1-indoor-cats", "HJE 1: Indoor cats, mice, and the price of housing", "economics", "hje"),
+    "b856a787": ("hje-2-mice-and-realtors", "HJE 2: Who tells you about the mice?", "economics", "hje"),
+    "8b798bed": ("hje-3-guilds", "HJE 3: Guilds, trust, and who gets shut out", "economics", "hje"),
+    "c672ccc6": ("hje-4-hi-puck-privacy", "HJE 4: Hi-Puck, platforms, and privacy", "economics", "hje"),
+    "1738b783": ("stream-1-hi-puck", "Stream of Ideas 1: Hi-Puck, the app", "history", "stream"),
+    "d7484f15": ("stream-2-too-soon-to-say", "Stream of Ideas 2: “Too soon to say”", "history", "stream"),
+    "ec811971": ("stream-3-telescope-problem", "Stream of Ideas 3: The telescope problem", "history", "stream"),
+    "b2a5a62d": ("stream-4-younger-brothers", "Stream of Ideas 4: Younger brothers", "history", "stream"),
+    "12e8b181": ("stream-5-keep-your-head-down", "Stream of Ideas 5: Keep your head down", "history", "stream"),
+    "a71da481": ("stream-6-punch-back-harder", "Stream of Ideas 6: Punch back harder", "history", "stream"),
+    "75177898": ("stream-7-bullies", "Stream of Ideas 7: Bullies", "history", "stream"),
+    "5c1e6e75": ("battle-of-algiers", "How The Battle of Algiers got made", "history", None),
+    "46c27083": ("who-pays-for-the-ai", "Who pays for the AI in an app for friends?", "puck", None),
+    "a4ddc4da": ("puck-post", "App idea: Puck Post", "puck", None),
+    "837e975c": ("puck-for-two-or-three", "Puck for two or three people", "puck", None),
+    "7ec586c0": ("why-flat-fee-ai-plans", "Why AI labs sell flat monthly plans", "computing", None),
+    "17008042": ("bee-foraging", "How honeybees weigh effort against reward", "life", "bees"),
+    "acd85287": ("nectar-robbing", "Nectar robbing: why flowers shrug off theft", "life", "bees"),
+    "af65e180": ("calories-from-wind-vitamins-from-bees", "Calories from the wind, vitamins from the bees", "life", "bees"),
+    "4d19773b": None,  # partial first attempt of e7aa8c88
+    "e7aa8c88": ("parking-tickets-in-the-lab", "Parking tickets in the lab: retractions and corruption", "economics", None),
+    "f62a8dba": ("how-the-quran-was-written", "How was the Qur’an written?", "history", None),
+    "2964da7e": ("plants-air-and-dirt", "How much of a plant is dirt vs. air?", "life", None),
+    "a13d45ce": ("etymology-of-distribution", "Where does “distribution” come from?", "language", None),
+    "14402389": ("show-and-tell-talk", "Show & tell: “What form factor(s) for AI agents?”", "puck", None),
+}
+
+# Long reads that are announced only by a one-post pointer: fold the long read into that entry.
+# Long reads referenced from multi-post threads attach to the thread automatically (via naddr refs).

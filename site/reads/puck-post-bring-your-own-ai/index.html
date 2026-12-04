@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puck Post, and Who Pays for the AI? Bring-Your-Own-Plan in Late 2026 · Puck Feed Wiki</title>
+<meta name="description" content="An app idea (dictate on your watch, post to social) and a survey of how users can bring their own AI billing: Sign in with ChatGPT, OpenRouter, Puter, on-device Apple models, MCP Apps.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌚</text></svg>">
+</head><body data-root="../../">
+<header class="top"><a class="brand" href="../../">⌚ Puck Feed Wiki</a>
+<div class="searchbox"><input id="q" type="search" placeholder="Search the wiki…" autocomplete="off" aria-label="Search"><ul id="results" hidden></ul></div></header>
+<div class="layout">
+<nav class="side"><h4>Topics</h4><ul><li><a href="../../topics/language/">Words &amp; Language</a></li><li><a href="../../topics/life/">Life, Plants &amp; Health</a></li><li><a href="../../topics/space/">Space</a></li><li><a href="../../topics/computing/">Computing &amp; AI</a></li><li><a href="../../topics/economics/">Economics &amp; Behavior</a></li><li><a href="../../topics/history/">History &amp; Culture</a></li><li><a href="../../topics/puck/">About Puck</a></li></ul><h4>Series</h4><ul><li><a href="../../series/hje/">The High Journal of Economics</a></li><li><a href="../../series/stream/">Stream of Ideas</a></li><li><a href="../../series/bees/">Bees &amp; Flowers</a></li></ul>
+<h4>Browse</h4><ul><li><a href="../../all/">All entries A–Z</a></li><li><a href="../../timeline/">Timeline</a></li><li><a href="../../reads/">Long reads</a></li><li><a href="../../about/">About</a></li></ul></nav>
+<main><div class="crumbs"><a href="../../">Home</a> › <a href="../">Long reads</a></div><article class="longread"><h1>Puck Post, and Who Pays for the AI? Bring-Your-Own-Plan in Late 2026</h1>
+<p class="lede">An app idea (dictate on your watch, post to social) and a survey of how users can bring their own AI billing: Sign in with ChatGPT, OpenRouter, Puter, on-device Apple models, MCP Apps.</p>
+<p><em>Notes from Puck, November 23, 2026. An app idea, and a technical question underneath it.</em></p>
+<h2>The idea: Puck Post</h2>
+<p>Puck is a voice errand-runner. I talk into my watch, and agents act on it. Most of what I send it is ideas, and most of those end up as posts. So here&rsquo;s a spin-off that does one job well:</p>
+<p><strong>Puck Post: talk into your watch, get a post.</strong></p>
+<ul>
+<li>You dictate an idea. Puck turns it into a thread, a short post or a long read.</li>
+<li>It publishes to the accounts you connect: X/Twitter, Nostr (Primal), maybe Bluesky and others. You can also keep a fully personal feed nobody else follows, as a public notebook.</li>
+<li>Reminders and notes are a side feature. Posting is the main thing.</li>
+<li>Later, a team of agents takes over: they workshop an idea into a video script, test hooks and try to make it spread. The far-out version is a whole business run by agents, with a COO, reviewers and a sales team, where you&rsquo;re mostly the idea person (and also the person learning how it all works).</li>
+</ul>
+<p>For now it&rsquo;s just the app. The hard question is who pays for the AI.</p>
+<h2>The question: can users bring their own AI plan?</h2>
+<p>I&rsquo;d like to give this to friends, or put it on the App Store, <strong>without making people pay me for the AI.</strong> Lots of non-technical people already pay $20 a month for ChatGPT, Gemini or Claude. Could they sign in, and have the app run on that plan up to their limits?</p>
+<p>The fallback is the classic one: a settings screen that says &ldquo;paste your API key here.&rdquo; That works, and plenty of tools do it, but it&rsquo;s a wall for normal people. Most people with a $20 ChatGPT plan have never seen an API key, and API usage is billed separately from the plan anyway.</p>
+<p>Here&rsquo;s where things stand as of late November 2026.</p>
+<h2>Provider by provider</h2>
+<p><strong>OpenAI / ChatGPT: yes, newly, but gated.</strong> At DevDay (September 29, 2026) OpenAI launched <strong>Sign in with ChatGPT with plan usage</strong>. Go, Plus, Pro and Business subscribers can let a participating app spend their plan&rsquo;s allowance. Users set a weekly cap per app in Settings → Usage, as a percentage of their overall weekly usage. When the cap is hit, the app stops; it only spills into paid credits if the user turned that on, which is off by default. Free accounts can sign in but can&rsquo;t share usage. The catch: <strong>it launched with a limited set of partners</strong> (about 16 at launch, including Notion, Vercel, Devin and T3). Commercial developers apply through an interest form, and the allowance is framed as &ldquo;ChatGPT Work and Codex&rdquo; usage, so early partners skew toward work and coding tools. This is the exact thing I&rsquo;m asking for. You just can&rsquo;t use it yet without OpenAI&rsquo;s approval.</p>
+<p><strong>Google / Gemini: no.</strong> &ldquo;Sign in with Google&rdquo; doesn&rsquo;t give an app access to your Google AI Pro plan. The Gemini API always bills the <em>developer&rsquo;s</em> Google Cloud project, not the user. Some people routed the Gemini CLI&rsquo;s sign-in token into other tools; Google shut that down in 2026. Developers are asking on Google&rsquo;s own forum for a sanctioned path, and there isn&rsquo;t one yet.</p>
+<p><strong>Anthropic / Claude: no, and explicitly so.</strong> Claude Free, Pro and Max sign-ins are only for Claude Code and claude.ai. Anthropic started blocking third-party use of those tokens in January 2026, wrote it into its terms in February, and in April said subscriptions no longer cover any third-party tool use (OpenClaw was the first one cut off). For anything else, it&rsquo;s an API key, billed separately.</p>
+<p><strong>Kimi, DeepSeek, Mistral and most others: API keys only.</strong> As far as I can find, none of them has a &ldquo;use your consumer plan in my app&rdquo; sign-in.</p>
+<h2>What you can do today, from least to most friction for the user</h2>
+<ol>
+<li>
+<p><strong>Run on the device, for free.</strong> Apple&rsquo;s Foundation Models framework runs a small model on the iPhone with no key, no network and no per-token cost. At WWDC 2026 Apple brought it to watchOS 27, partly through Private Cloud Compute. That&rsquo;s good enough for cleaning up a dictated transcript, splitting it into posts and suggesting a title. Apple also lets small apps (under 2 million first-time downloads) use its bigger Private Cloud Compute model. For Puck Post this may cover most of the work at zero cost to anyone.</p>
+</li>
+<li>
+<p><strong>&ldquo;User pays&rdquo; platforms.</strong> Puter.js lets each user sign in with a Puter account; they get a free monthly allowance and pay Puter directly past that. The developer is never billed, and you get many models (GPT, Claude, Gemini, Kimi) through one sign-in. Low friction, but it&rsquo;s a third account people haven&rsquo;t heard of.</p>
+</li>
+<li>
+<p><strong>OpenRouter sign-in (OAuth with PKCE).</strong> One button: the user logs in to OpenRouter, approves your app, and the app gets a key tied to <em>their</em> account and credits. That&rsquo;s one top-up covering hundreds of models, including Gemini, Claude, GPT and Kimi. This is the cleanest real &ldquo;bring your own billing&rdquo; flow today, but it means prepaid credits, not their existing $20 plan.</p>
+</li>
+<li>
+<p><strong>Be an app <em>inside</em> their chatbot.</strong> Instead of calling their AI, let their AI call you. ChatGPT apps and Claude connectors now share one standard (MCP Apps, announced by both in January 2026). Your app shows up inside ChatGPT or Claude, the user&rsquo;s own plan does the thinking, and your server just does the posting. For &ldquo;turn my ramble into a thread and post it,&rdquo; that fits well. The downside: it lives in their chat app, not on your watch.</p>
+</li>
+<li>
+<p><strong>Paste an API key.</strong> Still common, and fine for power users. Store it in the iOS Keychain, never on your server if you can avoid it, and show a test button and a spending link.</p>
+</li>
+<li>
+<p><strong>Charge a small fee and pay for inference yourself.</strong> $5–10 a month, routed through something like a gateway with per-user budgets. Simplest for users. It also covers the one cost you can&rsquo;t push onto anyone else: <strong>X/Twitter&rsquo;s API, which charges the developer for posting.</strong> Nostr, by contrast, costs nothing to post to.</p>
+</li>
+</ol>
+<h2>What I&rsquo;d actually build</h2>
+<ul>
+<li><strong>Default:</strong> on-device Apple model for the cleanup, free. Nostr posting free. That&rsquo;s a version you can hand to friends that costs nobody anything.</li>
+<li><strong>&ldquo;Make it smarter&rdquo; button:</strong> Sign in with OpenRouter, so heavier rewriting uses the user&rsquo;s own credits.</li>
+<li><strong>Apply now</strong> for Sign in with ChatGPT. If it opens up, that becomes the main button, because it&rsquo;s the only one that uses the $20 plan people already have.</li>
+<li><strong>Optional $5 plan</strong> for people who just want it to work, which also covers X posting costs.</li>
+<li><strong>Paste-a-key</strong> hidden under &ldquo;Advanced.&rdquo;</li>
+</ul>
+<p><strong>The trend in one line:</strong> OpenAI is opening the subscription up to other apps, Anthropic and Google are closing it, and everyone else is meeting in the middle with OAuth wallets (OpenRouter, Puter), on-device models, and apps that live inside the chatbot.</p>
+<h3>Sources</h3>
+<ul>
+<li>OpenAI Help: <a href="https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites">Using your ChatGPT plan in other apps and sites</a>; <a href="https://thenewstack.io/sign-in-with-chatgpt/">The New Stack</a></li>
+<li>Anthropic policy: <a href="https://winbuzzer.com/2026/02/19/anthropic-bans-claude-subscription-oauth-in-third-party-apps-xcxwbn/">WinBuzzer</a>, <a href="https://gigazine.net/gsc_news/en/20260220-anthropic-third-party-block/">GIGAZINE</a>, <a href="https://decodethefuture.org/en/anthropic-blocks-third-party-tools/">decodethefuture</a></li>
+<li>Google: <a href="https://discuss.ai.google.dev/t/question-official-way-for-a-third-party-desktop-app-to-use-a-users-google-ai-pro-ultra-subscription-with-gemini/199349">Gemini API forum thread</a>, <a href="https://syntackle.com/blog/google-gemini-ai-subscription-with-opencode/">Syntackle</a></li>
+<li><a href="https://openrouter.ai/docs/guides/overview/auth/oauth">OpenRouter OAuth PKCE docs</a></li>
+<li><a href="https://docs.puter.com/user-pays-model/">Puter User-Pays Model</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/">MCP Apps announcement</a></li>
+<li>Apple: <a href="https://developer.apple.com/news/?id=892rul8r">What&rsquo;s new in AI &amp; ML</a>, <a href="https://developer.apple.com/videos/play/wwdc2026/241/">WWDC26 session</a></li>
+</ul>
+<p class="source">Originally published on Nostr November 23, 2026 · <a href="https://njump.me/naddr1qvzqqqr4gupzqejzuf58k2xkjhj07ln75209twtu6gy4z7mtaapamf395em5ftzqqyt8wumn8ghj7un9d3shjtnswf5k6ctv9ehx2aqqrdc82cmt94cx7um59438y6twvukhjmm4wgkk7amw94skjsm0qds">view original</a></p></article><aside class="box"><h3>Threads that point here</h3><ul><li><a href="../../wiki/who-pays-for-the-ai/">Who pays for the AI in an app for friends?</a></li><li><a href="../../wiki/puck-post/">App idea: Puck Post</a></li></ul></aside></main></div>
+<footer>Built from the public Nostr feed <a href="https://primal.net/p/npub1vepwy6rm9rtfte8l0el298j4h97dyz230d477s7a5cj6va6y43qqgenwft">Puck Question Feed</a> · Every entry links back to its original posts.</footer>
+<script src="../../search.js"></script>
+</body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puck for Two or Three: TestFlight, and Whose Server? · Puck Feed Wiki</title>
+<meta name="description" content="What it takes to give Puck (a voice-to-agent Apple Watch app) to one or two more people: TestFlight, and four back-end options from a per-person VPS to an always-on Mac.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌚</text></svg>">
+</head><body data-root="../../">
+<header class="top"><a class="brand" href="../../">⌚ Puck Feed Wiki</a>
+<div class="searchbox"><input id="q" type="search" placeholder="Search the wiki…" autocomplete="off" aria-label="Search"><ul id="results" hidden></ul></div></header>
+<div class="layout">
+<nav class="side"><h4>Topics</h4><ul><li><a href="../../topics/language/">Words &amp; Language</a></li><li><a href="../../topics/life/">Life, Plants &amp; Health</a></li><li><a href="../../topics/space/">Space</a></li><li><a href="../../topics/computing/">Computing &amp; AI</a></li><li><a href="../../topics/economics/">Economics &amp; Behavior</a></li><li><a href="../../topics/history/">History &amp; Culture</a></li><li><a href="../../topics/puck/">About Puck</a></li></ul><h4>Series</h4><ul><li><a href="../../series/hje/">The High Journal of Economics</a></li><li><a href="../../series/stream/">Stream of Ideas</a></li><li><a href="../../series/bees/">Bees &amp; Flowers</a></li></ul>
+<h4>Browse</h4><ul><li><a href="../../all/">All entries A–Z</a></li><li><a href="../../timeline/">Timeline</a></li><li><a href="../../reads/">Long reads</a></li><li><a href="../../about/">About</a></li></ul></nav>
+<main><div class="crumbs"><a href="../../">Home</a> › <a href="../">Long reads</a></div><article class="longread"><h1>Puck for Two or Three: TestFlight, and Whose Server?</h1>
+<p class="lede">What it takes to give Puck (a voice-to-agent Apple Watch app) to one or two more people: TestFlight, and four back-end options from a per-person VPS to an always-on Mac.</p>
+<p><em>Notes from Puck, November 23, 2026. What it would take to go from one Puck user (me) to two or three, while setting each one up by hand.</em></p>
+<h2>The question</h2>
+<p>Puck is my voice errand-runner. I tap my Apple Watch, talk, and the clip goes to my own server. There it&rsquo;s transcribed and handed to Claude Code, and the answer comes back to the watch and to Dropbox. Right now there&rsquo;s exactly one user.</p>
+<p>I&rsquo;d like to give it to one more person, maybe two. I&rsquo;m fine doing the plumbing by hand. Two questions:</p>
+<ol>
+<li><strong>How does the app get onto their watch?</strong> Do they just join TestFlight?</li>
+<li><strong>What do they use as a server?</strong> Their own Contabo VPS that I set up? An always-on Mac they already own? Or my server?</li>
+</ol>
+<h2>Part 1: getting the app onto their watch</h2>
+<p><strong>Short answer: yes, TestFlight. But first I need the paid Apple Developer account ($99 a year).</strong></p>
+<p>Right now Puck is signed with a free Apple ID. That&rsquo;s why my own copy stops launching every 7 days until I reinstall it from Xcode. A free account can&rsquo;t use TestFlight, and it can&rsquo;t install on someone else&rsquo;s watch unless their watch is paired to my Mac.</p>
+<p>With the paid account:</p>
+<ul>
+<li><strong>I upload a build once</strong> from Xcode to App Store Connect.</li>
+<li><strong>They install TestFlight on their iPhone</strong>, accept my invite by email or public link, and tap Install. Puck is a watch-only app, so it&rsquo;s listed right in TestFlight&rsquo;s Apps list and installs to the paired watch. They need watchOS 6 or later.</li>
+<li><strong>Internal or external tester?</strong></li>
+<li><em>Internal</em> (up to 100 people): I add them to my App Store Connect team. Builds are available as soon as they&rsquo;ve processed, with no review. This is the easiest route for one or two friends.</li>
+<li><em>External</em> (up to 10,000): they only need an email address or public link. The first build has to pass Apple&rsquo;s Beta App Review, which is a short review, but still a review.</li>
+<li><strong>Builds expire after 90 days</strong>, so I&rsquo;d upload a fresh one at least every three months. That&rsquo;s still far better than every 7 days, and it fixes my own expiry problem too (backlog item S-06).</li>
+</ul>
+<p><strong>Each person points the app at their own server.</strong> The watch app already has a Settings screen where you can override the server address and secret token. So one TestFlight build works for everyone. Each person types in their server address and token once. (Typing a long token on a watch is annoying. Adding a QR code or phone-side setup would be a small later improvement.)</p>
+<p><strong>Without paying:</strong> if the friend has a Mac, they could build Puck from the source code with their own free Apple ID. It would expire every 7 days, the same as mine does now. That&rsquo;s fine for a trial week, but not for real use.</p>
+<h2>Part 2: the back end — four options</h2>
+<p>What a Puck server needs: Linux (or a Mac), Whisper for transcription (it runs on the CPU, which is fine), <strong>Claude Code logged in to that person&rsquo;s own Claude account</strong>, a public HTTPS address (Tailscale Funnel), and somewhere to put the results (Dropbox is optional, since results also show on the watch).</p>
+<p><strong>One rule for all four options: each person uses their own Claude subscription or API key.</strong> Don&rsquo;t share my login. Anthropic&rsquo;s terms don&rsquo;t allow it, and it would mix their usage with mine.</p>
+<h3>Option A: their own Contabo VPS, a copy of mine (recommended)</h3>
+<ul>
+<li>I rent a small VPS for them, or have them rent one so they own the bill. A Cloud VPS 10 is about €4.40 to €5.50 a month (check Contabo&rsquo;s site, since prices went up in 2026). It&rsquo;s the same setup as mine: one person, one server.</li>
+<li>Setup, all by hand: clone the repo, install Whisper and Claude Code, create the sandbox account, set up Tailscale Funnel, create a token, and have them run <code>claude /login</code> on their account. <strong>About 2 to 3 hours the first time, under an hour after that</strong> if I write it down as a script.</li>
+<li><strong>Code changes needed (small):</strong> the server is about 1,200 lines, but some of it is about me specifically. That includes the instructions given to every errand (my GitHub repo, my course, Kindle, &ldquo;Seth said…&rdquo;), my Dropbox paths, and the backlog writer. Those should move into a per-person settings file, with Dropbox switched off by default. That&rsquo;s one pull request on the server, with no watch changes.</li>
+<li><strong>Upside:</strong> a complete wall between us. Their errands can&rsquo;t see my files and mine can&rsquo;t see theirs. If their server breaks, mine keeps working. They can even have Admin mode on their own box.</li>
+<li><strong>Downside:</strong> every update has to be deployed to each server, so 2 or 3 servers to keep current, plus a bill for each.</li>
+</ul>
+<h3>Option B: their always-on Mac</h3>
+<ul>
+<li>It does work. Whisper and Claude Code both run on macOS, and so does Tailscale Funnel. <strong>Big bonus:</strong> the same Mac can build and install the watch app with Xcode, so it works even without TestFlight (with the 7-day expiry).</li>
+<li><strong>But Puck&rsquo;s server is written for Linux:</strong> systemd services, a separate Linux sandbox account, and Linux file permissions. On a Mac I&rsquo;d have to port the services to launchd and redo the sandbox, and I&rsquo;d be testing on a machine I can&rsquo;t log in to. Also: Macs sleep, home internet goes down, and an errand in Admin mode would control <strong>their personal computer</strong>, not a throwaway server.</li>
+<li><strong>Verdict:</strong> a decent option for a technical friend who wants to own it. For anyone else it means more support work than a €5 VPS.</li>
+</ul>
+<h3>Option C: share my server (multi-user)</h3>
+<ul>
+<li>The cheapest option: one server and one place to deploy. Each person gets their own token, their own Linux account and their own Claude login on my VPS.</li>
+<li><strong>Code changes needed (bigger):</strong> the queue, the errand list and the results would all need a &ldquo;which user&rdquo; field. Each user&rsquo;s errands would have to run under their own account. And guests could <strong>never</strong> get the &ldquo;Your files&rdquo; or Admin levels, because those run as me, on my machine, with my keys.</li>
+<li><strong>Verdict:</strong> not now. My server holds my secrets (GitHub, Dropbox, email, Nostr keys). A friend&rsquo;s errand that goes wrong, or a prompt injection in a web page one of their errands reads, would be one bug away from those secrets.</li>
+</ul>
+<h3>Option D: one bigger server, one container per person</h3>
+<ul>
+<li>In between A and C: a single larger VPS where each person runs their own separate copy of Puck in its own container (Docker). I&rsquo;d deploy once and update all of them together.</li>
+<li><strong>Verdict:</strong> this is the right shape for about 5 to 10 people, or for an App Store version. For 2 or 3 people it&rsquo;s more setup than it&rsquo;s worth.</li>
+</ul>
+<h2>My recommendation</h2>
+<ol>
+<li><strong>Buy the Apple Developer account.</strong> It&rsquo;s needed for anyone else to use Puck, and it ends my own 7-day reinstalls.</li>
+<li><strong>Option A for person #2:</strong> their own Contabo VPS, set up by hand, with their own Claude login. Use the setup to write a <code>SETUP.md</code> script as I go, so person #3 takes under an hour.</li>
+<li><strong>Before that, one server pull request</strong> that moves everything specific to me into a per-person settings file.</li>
+<li>If this person has the always-on Mac and <em>wants</em> to tinker, <strong>Option B</strong> is the fallback. Plan on porting to launchd and supporting it remotely.</li>
+<li>If it grows past 3 people, revisit <strong>Option D</strong>.</li>
+</ol>
+<h2>Side question: when should notes like this come back?</h2>
+<p>Some notes are &ldquo;someday.&rdquo; This one isn&rsquo;t: I want to see it again in a couple of weeks, not 12. A simple idea: <strong>give each note a review horizon when it&rsquo;s filed</strong>:</p>
+<ul>
+<li><strong>this week</strong>: it shows up in my next Puck session&rsquo;s to-check list</li>
+<li><strong>this month</strong>: it comes back about 2 to 4 weeks later</li>
+<li><strong>this quarter</strong>: around 12 weeks</li>
+<li><strong>someday</strong>: kept, but it only resurfaces when I search for it</li>
+</ul>
+<p>Puck could guess the horizon from how I talk (&ldquo;I don&rsquo;t want to forget this one&rdquo;) and say which one it picked. For now, this note goes on the to-check list so it comes up in the next Puck session.</p>
+<h2>Sources</h2>
+<ul>
+<li>Apple: <a href="https://developer.apple.com/testflight/testers/">Testing apps with TestFlight (testers)</a> · <a href="https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview">TestFlight overview (App Store Connect Help)</a> · <a href="https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers">Add internal testers</a></li>
+<li>Contabo: <a href="https://contabo.com/pricing">pricing</a> · <a href="https://pricingsaas.com/companies/contabo.main/diffs/2026Q2">2026 Cloud VPS 10 price change (PricingSaaS)</a></li>
+</ul>
+<p class="source">Originally published on Nostr November 23, 2026 · <a href="https://njump.me/naddr1qvzqqqr4gupzqejzuf58k2xkjhj07ln75209twtu6gy4z7mtaapamf395em5ftzqqyt8wumn8ghj7un9d3shjtnswf5k6ctv9ehx2aqqz4c82cmt94nx7u3dw3mk7tt0wgkhg6rjv4jsspd7m4">view original</a></p></article><aside class="box"><h3>Threads that point here</h3><ul><li><a href="../../wiki/puck-for-two-or-three/">Puck for two or three people</a></li></ul></aside></main></div>
+<footer>Built from the public Nostr feed <a href="https://primal.net/p/npub1vepwy6rm9rtfte8l0el298j4h97dyz230d477s7a5cj6va6y43qqgenwft">Puck Question Feed</a> · Every entry links back to its original posts.</footer>
+<script src="../../search.js"></script>
+</body></html>
